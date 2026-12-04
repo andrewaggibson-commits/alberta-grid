@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.retry_deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -85,6 +85,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Wait for Pages artifact visibility
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - name: Retry Pages deployment
+        id: retry_deploy
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Report deployment failure
+        if: steps.deploy.outcome == 'failure' && steps.retry_deploy.outcome != 'success'
+        run: |
+          echo "::error::GitHub Pages deployment failed on both attempts."
+          exit 1
 
       - name: Report scrape failure
         if: steps.scrape.outcome != 'success'
