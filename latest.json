@@ -1,0 +1,101 @@
+{
+  "source": "http://ets.aeso.ca/ets_web/ip/Market/Reports/CSDReportServlet",
+  "updated": "2026-12-19T06:54:00-06:00",
+  "fetched": "2026-12-19T12:55:09+00:00",
+  "summary": {
+    "total_net_generation": 11154,
+    "net_actual_interchange": 373,
+    "internal_load": 10781,
+    "net_to_grid_generation": 8290,
+    "contingency_reserve_required": 486,
+    "dispatched_contingency_reserve": 495
+  },
+  "generation": [
+    {
+      "key": "cogeneration",
+      "label": "Cogeneration",
+      "category": "gas",
+      "mc": 6125,
+      "tng": 4931
+    },
+    {
+      "key": "wind",
+      "label": "Wind",
+      "category": "renewable",
+      "mc": 5684,
+      "tng": 3053
+    },
+    {
+      "key": "combined_cycle",
+      "label": "Combined cycle",
+      "category": "gas",
+      "mc": 3974,
+      "tng": 2418
+    },
+    {
+      "key": "gas_fired_steam",
+      "label": "Gas-fired steam",
+      "category": "gas",
+      "mc": 3078,
+      "tng": 266
+    },
+    {
+      "key": "solar",
+      "label": "Solar",
+      "category": "renewable",
+      "mc": 1892,
+      "tng": 0
+    },
+    {
+      "key": "simple_cycle",
+      "label": "Simple cycle",
+      "category": "gas",
+      "mc": 1014,
+      "tng": 63
+    },
+    {
+      "key": "hydro",
+      "label": "Hydro",
+      "category": "renewable",
+      "mc": 896,
+      "tng": 153
+    },
+    {
+      "key": "other",
+      "label": "Other",
+      "category": "other",
+      "mc": 485,
+      "tng": 270
+    },
+    {
+      "key": "energy_storage",
+      "label": "Energy storage",
+      "category": "other",
+      "mc": 270,
+      "tng": 0
+    }
+  ],
+  "generation_total": {
+    "mc": 23418,
+    "tng": 11154
+  },
+  "interchange": [
+    {
+      "key": "bc",
+      "label": "British Columbia",
+      "flow": 336
+    },
+    {
+      "key": "montana",
+      "label": "Montana",
+      "flow": 37
+    },
+    {
+      "key": "saskatchewan",
+      "label": "Saskatchewan",
+      "flow": 0
+    }
+  ],
+  "interchange_total": 373,
+  "notes": "MW. Interchange flow > 0 means export from Alberta, < 0 import."
+}
